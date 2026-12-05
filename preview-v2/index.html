@@ -352,6 +352,10 @@ dialog::backdrop{background:rgba(25,5,45,.84);backdrop-filter:blur(4px)}
  .hero-secondary{font-size:10px}
  .quick-wrap{margin-top:-22px;padding-bottom:15px}
  .quick-cards{grid-template-columns:repeat(5,164px);gap:9px;padding-inline:18px}
+ .quick-hint{display:flex;align-items:center;justify-content:center;gap:9px;padding:2px 12px 0;color:#57218A;font-size:10px;font-weight:800;letter-spacing:.01em;text-align:center}
+ .hint-arrow{color:var(--purple);font-size:16px;line-height:1;animation:swipeNudge 1.15s ease-in-out infinite alternate}
+ .hint-arrow:last-child{animation-delay:.25s}
+ @keyframes swipeNudge{from{transform:translateX(-3px);opacity:.55}to{transform:translateX(3px);opacity:1}}
  .quick-card{min-height:80px;padding:10px;border-radius:12px}
  .quick-icon{width:34px;height:34px;flex-basis:34px}
  .quick-text{font-size:14px}
@@ -376,8 +380,8 @@ dialog::backdrop{background:rgba(25,5,45,.84);backdrop-filter:blur(4px)}
  .story-list{gap:10px 14px}
  .story-list span{font-size:9px}
  .cta-band{padding:38px 0 43px}
- .cta-visual{height:155px}
- .cta-mascot{height:155px;width:min(100%,190px)}
+ .cta-visual{height:270px;min-height:270px;margin:-5px auto 8px;width:100%}
+ .cta-mascot{height:270px;width:min(100%,330px);max-width:100%;object-fit:contain}
  .cta-kicker{font-size:8px;letter-spacing:1.3px}
  .cta-title{font-size:clamp(37px,10.5vw,47px);line-height:1.02}
  .cta-sub{font-size:12px;line-height:1.7}
@@ -471,6 +475,7 @@ dialog::backdrop{background:rgba(25,5,45,.84);backdrop-filter:blur(4px)}
    <span class="quick-text">Eventos<small>especiais</small></span><span class="quick-arrow">↗</span>
   </a>
  </div>
+ <div class="quick-hint" aria-hidden="true"><span class="hint-arrow">←</span> Arraste para o lado para ver mais opções <span class="hint-arrow">→</span></div>
 </div>
 
 <section class="paper" id="experiencias">
