@@ -2353,6 +2353,134 @@ section {
     }
 }
 
+
+/* AVISO DE COOKIES */
+.cookie-banner {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    z-index: 1200;
+    width: min(680px, calc(100% - 32px));
+    padding: 24px;
+    border: 1px solid rgba(50,19,79,.12);
+    border-radius: 22px;
+    background: #FFFFFF;
+    color: #292332;
+    box-shadow: 0 22px 70px rgba(28,12,44,.24);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 18px);
+    transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+}
+.cookie-banner.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+.cookie-banner__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--purple);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+.cookie-banner h2 {
+    margin: 8px 0 9px;
+    color: var(--purple-deep);
+    font-family: "Manrope", sans-serif;
+    font-size: 23px;
+    line-height: 1.2;
+    letter-spacing: -.7px;
+}
+.cookie-banner p {
+    margin: 0;
+    color: #62596B;
+    font-size: 12px;
+    line-height: 1.7;
+}
+.cookie-banner__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 13px;
+}
+.cookie-banner__links a {
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.cookie-banner__actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 19px;
+}
+.cookie-banner__button {
+    min-height: 42px;
+    padding: 0 17px;
+    border: 1px solid rgba(123,47,190,.25);
+    border-radius: 100px;
+    background: #FFFFFF;
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+.cookie-banner__button:hover {
+    transform: translateY(-1px);
+    background: #F7F1FB;
+}
+.cookie-banner__button--primary {
+    border-color: var(--purple);
+    background: var(--purple);
+    color: #FFFFFF;
+}
+.cookie-banner__button--primary:hover {
+    background: var(--purple-dark);
+    color: #FFFFFF;
+}
+.cookie-preferences-trigger {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: rgba(255,255,255,.58);
+    font: inherit;
+    font-size: 11px;
+    text-align: left;
+    cursor: pointer;
+    transition: .2s ease;
+}
+.cookie-preferences-trigger:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+@media (max-width: 560px) {
+    .cookie-banner {
+        bottom: 82px;
+        padding: 20px;
+        border-radius: 18px;
+    }
+    .cookie-banner h2 {
+        font-size: 20px;
+    }
+    .cookie-banner__actions {
+        flex-direction: column-reverse;
+    }
+    .cookie-banner__button {
+        width: 100%;
+    }
+}
+
 </style>
   <link rel="canonical" href="https://startrecreacao.com.br/">
   <meta property="og:url" content="https://startrecreacao.com.br/">
@@ -3531,6 +3659,7 @@ section {
                     <h4>Privacidade</h4>
                     <a href="politica-de-privacidade.html">Política de Privacidade</a>
                     <a href="politica-de-cookies.html">Política de Cookies</a>
+                    <button type="button" class="cookie-preferences-trigger" id="openCookiePreferences">Preferências de cookies</button>
                 </div>
 
             </div>
@@ -3819,6 +3948,81 @@ window.addEventListener("scroll", () => {
 
 });
 
+</script>
+
+
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Preferências de cookies" aria-hidden="true">
+    <span class="cookie-banner__tag"><i class="fa-solid fa-shield-halved"></i> Privacidade</span>
+    <h2>Sua privacidade importa</h2>
+    <p>
+        Este site utiliza um cookie essencial para lembrar sua escolha e carrega recursos externos para exibir fontes, ícones e imagens.
+        Atualmente, não usamos ferramentas de análise de audiência ou publicidade. Escolha se permite cookies opcionais.
+        Sua preferência pode ser alterada a qualquer momento no rodapé.
+    </p>
+    <div class="cookie-banner__links">
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        <a href="politica-de-cookies.html">Política de Cookies</a>
+    </div>
+    <div class="cookie-banner__actions">
+        <button type="button" class="cookie-banner__button" id="rejectOptionalCookies">Somente necessários</button>
+        <button type="button" class="cookie-banner__button cookie-banner__button--primary" id="acceptOptionalCookies">Aceitar opcionais</button>
+    </div>
+</div>
+
+<script>
+/* Preferências de cookies da START RECREAÇÃO */
+(function () {
+    const banner = document.getElementById("cookieBanner");
+    const acceptButton = document.getElementById("acceptOptionalCookies");
+    const rejectButton = document.getElementById("rejectOptionalCookies");
+    const preferencesButton = document.getElementById("openCookiePreferences");
+    const cookieName = "start_cookie_consent";
+    const maxAge = 60 * 60 * 24 * 180;
+
+    if (!banner || !acceptButton || !rejectButton) return;
+
+    function readConsent() {
+        const item = document.cookie.split("; ").find(function (row) {
+            return row.indexOf(cookieName + "=") === 0;
+        });
+        return item ? decodeURIComponent(item.split("=").slice(1).join("=")) : "";
+    }
+
+    function showBanner() {
+        banner.classList.add("is-visible");
+        banner.setAttribute("aria-hidden", "false");
+    }
+
+    function hideBanner() {
+        banner.classList.remove("is-visible");
+        banner.setAttribute("aria-hidden", "true");
+    }
+
+    function saveConsent(value) {
+        document.cookie = cookieName + "=" + encodeURIComponent(value)
+            + "; Max-Age=" + maxAge
+            + "; Path=/; SameSite=Lax; Secure";
+        hideBanner();
+    }
+
+    acceptButton.addEventListener("click", function () {
+        saveConsent("accepted");
+    });
+
+    rejectButton.addEventListener("click", function () {
+        saveConsent("necessary");
+    });
+
+    if (preferencesButton) {
+        preferencesButton.addEventListener("click", function () {
+            showBanner();
+        });
+    }
+
+    if (!readConsent()) {
+        showBanner();
+    }
+})();
 </script>
 
 </body>
