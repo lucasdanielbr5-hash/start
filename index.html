@@ -3976,7 +3976,7 @@ window.addEventListener("scroll", () => {
     const acceptButton = document.getElementById("acceptOptionalCookies");
     const rejectButton = document.getElementById("rejectOptionalCookies");
     const preferencesButton = document.getElementById("openCookiePreferences");
-    const cookieName = "start_cookie_consent";
+    const cookieName = "start_cookie_consent_v2";
     const maxAge = 60 * 60 * 24 * 180;
 
     if (!banner || !acceptButton || !rejectButton) return;
@@ -4019,9 +4019,13 @@ window.addEventListener("scroll", () => {
         });
     }
 
-    if (!readConsent()) {
-        showBanner();
+    function refreshBanner() {
+        if (!readConsent()) showBanner();
+        else hideBanner();
     }
+
+    refreshBanner();
+    window.addEventListener("pageshow", refreshBanner);
 })();
 </script>
 
