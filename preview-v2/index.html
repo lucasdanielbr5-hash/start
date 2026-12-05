@@ -137,7 +137,7 @@ button{cursor:pointer}
 .story-art{position:relative;min-height:365px;display:grid;place-items:center;isolation:isolate}
 .story-art:before{content:none}
 .story-art img{position:relative;z-index:1;width:min(100%,440px);max-height:390px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(43,8,73,.08))}
-.story-badge{position:absolute;z-index:2;left:2%;bottom:5%;padding:9px 14px;background:#fff;color:var(--purple);font:700 18px var(--script);transform:rotate(-5deg);border:1px solid rgba(91,35,139,.10);box-shadow:0 5px 18px rgba(43,8,73,.08)}
+.story-badge{position:absolute;z-index:2;left:2%;bottom:5%;padding:10px 16px;background:#FFD84D;color:#57218A;font:700 18px var(--script);transform:rotate(-5deg);border:1px solid rgba(87,33,138,.12);box-shadow:0 7px 18px rgba(43,8,73,.12)}
 .story-copy .overline{color:var(--cyan-dark)}
 .story-copy h2{margin:15px 0;color:var(--deep);font:400 clamp(40px,4.5vw,61px)/.93 var(--display)}
 .story-copy h2 em{color:var(--purple);font:700 clamp(54px,5vw,75px)/.8 var(--script)}
@@ -145,16 +145,21 @@ button{cursor:pointer}
 .story-list{display:flex;gap:10px 20px;flex-wrap:wrap;margin:23px 0 28px}
 .story-list span{display:flex;align-items:center;gap:7px;color:var(--deep);font-size:9px;font-weight:800}
 .story-list span:before{content:"✳";color:var(--cyan-dark);font-size:13px}
-/* Torn-paper CTA strip */
-.cta-band{position:relative;padding:62px 0 66px;background:var(--purple2);color:white;overflow:hidden;isolation:isolate}
-.cta-band:before,.cta-band:after{content:"";position:absolute;z-index:-1;left:-2%;width:104%;height:24px;background:var(--cream);clip-path:polygon(0 0,5% 55%,10% 22%,16% 70%,22% 15%,30% 66%,36% 28%,44% 72%,52% 23%,60% 70%,68% 16%,76% 60%,84% 23%,92% 75%,100% 30%,100% 0)}
-.cta-band:before{top:-1px}
-.cta-band:after{bottom:-1px;transform:rotate(180deg)}
-.cta-grid{display:grid;grid-template-columns:1fr auto auto;gap:30px;align-items:center}
-.cta-title{margin:0;color:white;font:700 clamp(40px,5vw,65px)/.85 var(--script);transform:rotate(-2deg)}
-.cta-title span{color:var(--cyan)}
-.cta-sub{max-width:290px;margin:12px 0 0;color:rgba(255,255,255,.68);font-size:10px;line-height:1.65}
-.cta-mascot{width:154px;height:154px;object-fit:contain;filter:drop-shadow(0 10px 15px rgba(13,3,28,.25));transform:rotate(4deg)}
+/* Chamada final */
+.cta-band{position:relative;padding:76px 0;background:var(--purple2);color:#fff;overflow:hidden}
+.cta-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:42px;align-items:center;max-width:1040px}
+.cta-copy{position:relative;z-index:2}
+.cta-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:17px;color:#FFE16A;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.cta-kicker:before{content:"";width:25px;height:2px;background:#FFE16A}
+.cta-title{max-width:620px;margin:0;color:white;font:800 clamp(38px,4.6vw,60px)/1.02 var(--display);letter-spacing:-1.8px}
+.cta-title span{display:block;color:#FFE16A}
+.cta-sub{max-width:430px;margin:18px 0 25px;color:rgba(255,255,255,.78);font-size:13px;line-height:1.75}
+.cta-band .button{display:inline-flex;align-items:center;gap:14px;padding:15px 22px;border-radius:999px;background:#FFE16A;color:#512080;font-size:11px;font-weight:900;box-shadow:0 9px 24px rgba(20,5,35,.2);transition:transform .2s,box-shadow .2s}
+.cta-band .button:hover{transform:translateY(-3px);box-shadow:0 13px 28px rgba(20,5,35,.28)}
+.cta-visual{position:relative;min-height:300px;display:grid;place-items:center}
+.cta-visual:before{content:"";position:absolute;width:min(100%,300px);aspect-ratio:1;border-radius:50%;background:rgba(255,225,106,.13);border:1px solid rgba(255,225,106,.24)}
+.cta-mascot{position:relative;z-index:1;width:min(100%,300px);height:300px;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(13,3,28,.28))}
+
 /* Contact */
 .contact{padding:100px 0 105px;background:var(--cream)}
 .contact-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:65px;align-items:start}
@@ -397,12 +402,15 @@ dialog::backdrop{background:rgba(25,5,45,.84);backdrop-filter:blur(4px)}
 
 <section class="cta-band">
  <div class="container cta-grid">
-  <div>
-   <h2 class="cta-title">Vamos tornar seu evento<br><span>ainda mais especial?</span></h2>
-   <p class="cta-sub">Conte pra gente sobre sua festa e vamos pensar na experiência ideal para as crianças.</p>
+  <div class="cta-copy">
+   <span class="cta-kicker">Sua próxima comemoração começa aqui</span>
+   <h2 class="cta-title">Vamos tornar seu evento <span>ainda mais especial?</span></h2>
+   <p class="cta-sub">Conte um pouquinho sobre a sua festa. A gente ajuda a transformar esse dia em uma experiência divertida para as crianças.</p>
+   <a class="button" href="#contato">Vamos conversar <span aria-hidden="true">→</span></a>
   </div>
-  <img class="cta-mascot" src="https://i.imgur.com/nNPyRy7.png" alt="Mascote ilustrado da START Recreação" loading="lazy" decoding="async">
-  <a class="button button--white" href="#contato">Solicite um orçamento <span>→</span></a>
+  <div class="cta-visual">
+   <img class="cta-mascot" src="https://i.imgur.com/nNPyRy7.png" alt="Mascote da START Recreação" loading="lazy" decoding="async">
+  </div>
  </div>
 </section>
 
@@ -446,7 +454,7 @@ dialog::backdrop{background:rgba(25,5,45,.84);backdrop-filter:blur(4px)}
 </footer>
 
 <a class="whatsapp-float" href="https://wa.me/554396412303" target="_blank" rel="noopener noreferrer" aria-label="Falar com a START pelo WhatsApp">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.2 11.8a8.2 8.2 0 0 1-12.1 7.1L4 20l1.1-3.9a8.2 8.2 0 1 1 15.1-4.3Z"/><path d="M8.8 8.4c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.4.8 1 1.4 1.8 1.9.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.2.1.4.3.4.5 0 .3-.1 1.1-.7 1.6-.5.5-1.2.7-2 .5-1-.2-2.2-.8-3.3-1.8-1-.9-1.7-2-2-2.9-.3-.9-.1-1.7.4-2.2Z"/></svg>
+ <svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32 101.5 32 1.9 131.5 1.9 253.9c0 39.1 10.2 77.3 29.6 110.9L0 480l118.1-31c32.5 17.7 69.1 27 105.6 27h.1c122.3 0 222-99.6 222-222 0-59.3-23.1-115.1-64.9-156.9zM223.8 438.7c-33 0-65.4-8.9-93.6-25.7l-6.7-4-70 18.4 18.7-68.3-4.4-7C49.3 322.4 39.1 288.7 39.1 254c0-101.9 82.9-184.8 184.9-184.8 49.4 0 95.8 19.3 130.7 54.2 34.9 34.9 54.1 81.4 54.1 130.8-.1 101.9-83 184.5-185 184.5zm101.7-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.5-14.3 18-17.6 21.7-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.5-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.5z"/></svg>
 </a>
 
 <dialog id="lightbox"><div class="lightbox"><button class="lightbox-close" type="button" id="lightboxClose" aria-label="Fechar imagem">×</button><img id="lightboxImage" alt="Imagem ampliada"><p class="lightbox-caption" id="lightboxCaption"></p></div></dialog>
