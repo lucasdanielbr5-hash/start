@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>START Recreação | Experiências que ficam na memória</title>
+<title>Recreação Infantil em Londrina e Região | START Recreação</title>
 
 <!-- Favicons -->
 <link rel="icon" type="image/png" sizes="16x16" href="https://i.imgur.com/w2GeUXW.png">
@@ -17,8 +17,72 @@
 
 <meta
   name="description"
-  content="START Recreação — recreação infantil para aniversários, festas e eventos em Londrina e região."
+  content="A START Recreação oferece recreação infantil para aniversários, festas familiares, eventos escolares e corporativos em Londrina e região. Gincanas, jogos, oficinas e brincadeiras planejadas para cada evento."
 >
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="START Recreação">
+
+<!-- Prévia para compartilhamento -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="START Recreação">
+<meta property="og:title" content="Recreação Infantil em Londrina e Região | START Recreação">
+<meta property="og:description" content="Recreação infantil para aniversários, festas familiares, eventos escolares e corporativos em Londrina e região.">
+<meta property="og:image" content="https://i.imgur.com/xMty4hk.png">
+<meta property="og:image:alt" content="Mascote da START Recreação">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Recreação Infantil em Londrina e Região | START Recreação">
+<meta name="twitter:description" content="Recreação infantil para aniversários, festas e eventos em Londrina e região.">
+<meta name="twitter:image" content="https://i.imgur.com/xMty4hk.png">
+
+<!-- Dados estruturados: informações que também aparecem no conteúdo visível da página -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "START Recreação",
+  "description": "Recreação infantil para aniversários, festas familiares, eventos escolares, corporativos e confraternizações em Londrina e região.",
+  "telephone": "+5543996412303",
+  "areaServed": {
+    "@type": "Place",
+    "name": "Londrina e região, Paraná, Brasil"
+  },
+  "knowsAbout": [
+    "Recreação infantil",
+    "Aniversários infantis",
+    "Gincanas e jogos",
+    "Oficinas criativas",
+    "Brincadeiras para crianças",
+    "Recreação para eventos escolares e corporativos"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Serviços de recreação",
+    "itemListElement": [
+      {
+        "@type": "OfferCatalog",
+        "name": "Recreação infantil"
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Aniversários"
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Gincanas e jogos"
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Oficinas criativas"
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Eventos e confraternizações"
+      }
+    ]
+  }
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1854,20 +1918,19 @@ section {
     }
 }
 
+/*
+   O conteúdo começa visível no HTML, inclusive sem JavaScript.
+   A classe .visible é mantida para compatibilidade com o observador
+   de rolagem, mas a indexação não depende dele para exibir os textos.
+*/
 .reveal {
-    opacity: 0;
-
-    transform: translateY(22px);
-
-    transition:
-        opacity .7s ease,
-        transform .7s ease;
+    opacity: 1;
+    transform: none;
 }
 
 .reveal.visible {
     opacity: 1;
-
-    transform: translateY(0);
+    transform: none;
 }
 
 
@@ -2438,7 +2501,7 @@ section {
             <img
                 class="hero-image"
                 src="https://i.imgur.com/xMty4hk.png"
-                alt="Personagem da START Recreação"
+                alt="Mascote ilustrado da START Recreação"
             >
 
         </div>
@@ -2659,7 +2722,7 @@ section {
             <img
                 class="about-image"
                 src="https://i.imgur.com/g0zW0LO.png"
-                alt="Personagem START Recreação"
+                alt="Ilustração do mascote da START Recreação"
             >
 
         </div>
@@ -3098,7 +3161,7 @@ section {
             <img
                 class="why-image"
                 src="https://i.imgur.com/nNPyRy7.png"
-                alt="Personagem START Recreação"
+                alt="Ilustração do mascote da START Recreação"
             >
 
         </div>
