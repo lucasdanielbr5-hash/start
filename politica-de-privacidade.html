@@ -63,7 +63,7 @@
 
     <h2>4. Funcionamento do formulário e WhatsApp</h2>
     <p>O formulário é processado no navegador para montar o texto da mensagem. Ao clicar no botão, o navegador abre um endereço do WhatsApp que contém a mensagem pré-preenchida. Por isso, os dados digitados são transmitidos ao serviço do WhatsApp para preparar a conversa. Você ainda precisa confirmar o envio dentro do aplicativo para que a mensagem seja enviada à START Recreação.</p>
-    <p>O código do site não mantém cadastro de orçamento nem grava os campos do formulário em banco de dados próprio ou no armazenamento do navegador. O site utiliza um cookie essencial chamado <code>start_cookie_consent</code> para registrar a escolha feita no aviso de cookies por até 180 dias. O WhatsApp/Meta trata os dados enviados de acordo com seus próprios serviços, configurações e políticas.</p>
+    <p>O código do site não mantém cadastro de orçamento nem grava os campos do formulário em banco de dados próprio ou no armazenamento do navegador. O site utiliza um cookie essencial chamado <code>start_cookie_consent_v2</code> para registrar a escolha feita no aviso de cookies por até 180 dias. O WhatsApp/Meta trata os dados enviados de acordo com seus próprios serviços, configurações e políticas.</p>
 
     <h2>5. Bases legais</h2>
     <p>Conforme a situação concreta, o tratamento poderá se apoiar em procedimentos preliminares relacionados a contrato solicitados pelo titular, execução de contrato, cumprimento de obrigação legal ou regulatória, exercício regular de direitos e legítimo interesse, observados os requisitos e direitos previstos na LGPD. Quando uma atividade exigir consentimento, ele deverá ser solicitado de forma livre, informada e específica.</p>
@@ -83,7 +83,7 @@
     <p>O pedido de orçamento deve ser feito pelo pai, mãe ou responsável adulto. Para a cotação, prefira informar apenas a quantidade e a faixa etária das crianças. Não inclua no formulário nomes completos, fotografias, dados de saúde, informações escolares ou outros dados pessoais de crianças que não sejam estritamente necessários. Qualquer tratamento de dados de crianças e adolescentes deve observar seu melhor interesse e as regras específicas do artigo 14 da LGPD.</p>
 
     <h2>8. Armazenamento e prazo de conservação</h2>
-    <p>Os campos do formulário não são gravados pelo site em banco de dados próprio. A escolha sobre cookies fica registrada no cookie essencial <code>start_cookie_consent</code> por até 180 dias. Se você enviar a mensagem, a conversa poderá ficar armazenada no WhatsApp e nos dispositivos envolvidos, conforme as configurações e políticas do serviço. A START poderá manter as informações recebidas durante o período necessário ao atendimento, à gestão do orçamento, ao cumprimento de obrigações legais ou ao exercício regular de direitos. O prazo concreto depende da finalidade e das obrigações aplicáveis; quando os dados deixarem de ser necessários, deverão ser eliminados ou anonimizados, ressalvadas as hipóteses legais de conservação.</p>
+    <p>Os campos do formulário não são gravados pelo site em banco de dados próprio. A escolha sobre cookies fica registrada no cookie essencial <code>start_cookie_consent_v2</code> por até 180 dias. Se você enviar a mensagem, a conversa poderá ficar armazenada no WhatsApp e nos dispositivos envolvidos, conforme as configurações e políticas do serviço. A START poderá manter as informações recebidas durante o período necessário ao atendimento, à gestão do orçamento, ao cumprimento de obrigações legais ou ao exercício regular de direitos. O prazo concreto depende da finalidade e das obrigações aplicáveis; quando os dados deixarem de ser necessários, deverão ser eliminados ou anonimizados, ressalvadas as hipóteses legais de conservação.</p>
 
     <h2>9. Segurança</h2>
     <p>São adotadas medidas razoáveis para reduzir riscos de acesso indevido, perda ou uso inadequado das informações sob controle da operação. Nenhum ambiente ou transmissão pela internet é totalmente isento de riscos. Por isso, não envie pelo formulário informações sigilosas ou excessivas.</p>
@@ -120,7 +120,7 @@
   const acceptButton = document.getElementById("acceptOptionalCookies");
   const rejectButton = document.getElementById("rejectOptionalCookies");
   const preferencesButton = document.getElementById("openCookiePreferences");
-  const cookieName = "start_cookie_consent";
+  const cookieName = "start_cookie_consent_v2";
   const maxAge = 60 * 60 * 24 * 180;
   if (!banner || !acceptButton || !rejectButton) return;
 
@@ -146,7 +146,12 @@
   acceptButton.addEventListener("click", function () { saveConsent("accepted"); });
   rejectButton.addEventListener("click", function () { saveConsent("necessary"); });
   if (preferencesButton) preferencesButton.addEventListener("click", showBanner);
-  if (!readConsent()) showBanner();
+  function refreshBanner() {
+    if (!readConsent()) showBanner();
+    else hideBanner();
+  }
+  refreshBanner();
+  window.addEventListener("pageshow", refreshBanner);
 })();
 </script>
 
