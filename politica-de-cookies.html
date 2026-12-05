@@ -18,9 +18,10 @@
     .updated{font-size:13px;color:var(--muted)}p,li{color:#51495A}ul{padding-left:22px}.notice{background:#F4F0F8;border-left:3px solid var(--cyan);padding:14px 18px;border-radius:10px}
     footer{width:min(920px,calc(100% - 36px));margin:0 auto 35px;color:var(--muted);font-size:12px;text-align:center}
   
-.cookie-banner{position:fixed;left:50%;bottom:22px;z-index:1200;width:min(680px,calc(100% - 32px));padding:24px;border:1px solid rgba(50,19,79,.12);border-radius:22px;background:#fff;color:var(--text);box-shadow:0 22px 70px rgba(28,12,44,.24);opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0);transition:opacity .25s ease,transform .25s ease,visibility .25s ease}
+.cookie-banner{position:fixed;left:50%;bottom:22px;z-index:1200;width:min(680px,calc(100% - 32px));padding:24px;border:1px solid rgba(50,19,79,.12);border-radius:22px;background:#fff;color:var(--text);box-shadow:0 22px 70px rgba(28,12,44,.24);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,18px);transition:opacity .25s ease,transform .25s ease,visibility .25s ease}
 .cookie-banner.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
 .cookie-banner.is-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,18px)}
+html.cookie-consent-required .cookie-banner:not(.is-hidden){opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
 .cookie-banner__tag{display:inline-flex;align-items:center;gap:8px;color:var(--purple);font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
 .cookie-banner h2{margin:8px 0 9px;color:var(--deep);font-size:23px;line-height:1.2}
 .cookie-banner p{margin:0;color:#62596B;font-size:12px;line-height:1.7}
@@ -33,45 +34,29 @@
 @media(max-width:560px){.cookie-banner{bottom:18px;padding:20px;border-radius:18px}.cookie-banner h2{font-size:20px}.cookie-banner__actions{flex-direction:column-reverse}.cookie-banner__button{width:100%}}
 
 </style>
+
+<script>
+/* Decide a exibição do aviso ANTES do primeiro desenho da página. */
+(function () {
+    var cookieName = "start_cookie_consent_v4";
+    var hasChoice = false;
+    try {
+        hasChoice = document.cookie.split(";").some(function (part) {
+            part = part.trim();
+            return part.indexOf(cookieName + "=accepted") === 0
+                || part.indexOf(cookieName + "=necessary") === 0;
+        });
+    } catch (error) {
+        hasChoice = false;
+    }
+    if (!hasChoice) {
+        document.documentElement.classList.add("cookie-consent-required");
+    }
+})();
+</script>
+
 </head>
 <body>
-  <header class="top"><a href="https://startrecreacao.com.br/">START RECREAÇÃO</a></header>
-  <main>
-    <div class="eyebrow">Cookies e tecnologias semelhantes</div>
-    <h1>Política de Cookies</h1>
-    <p class="updated">Última atualização: 5 de dezembro de 2026</p>
-
-    <p>Esta Política explica como cookies e tecnologias semelhantes podem ser utilizados durante a navegação no site da START Recreação.</p>
-
-    <div class="notice"><strong>Como o site funciona atualmente:</strong> o site não utiliza ferramentas próprias de análise de audiência ou publicidade, como Google Analytics ou Meta Pixel. O formulário não grava os dados digitados. O site utiliza somente o cookie essencial <code>start_cookie_consent_v3_v3</code> para lembrar a opção escolhida no aviso de cookies por até 180 dias. Recursos externos carregados pelo site podem realizar tratamentos próprios, conforme as políticas de seus fornecedores.</div>
-
-    <h2>1. O que são cookies</h2>
-    <p>Cookies são pequenos arquivos que um site ou serviço pode gravar no navegador. Tecnologias semelhantes podem armazenar preferências, manter sessões, proteger serviços, medir audiência ou personalizar publicidade.</p>
-
-    <h2>2. Recursos externos utilizados</h2>
-    <p>O site carrega recursos fornecidos por terceiros, como fontes do Google Fonts, ícones distribuídos pela CDN cdnjs/Cloudflare e imagens hospedadas no Imgur. Ao solicitar esses recursos, o navegador pode transmitir aos respectivos provedores dados técnicos, como endereço IP, informações do navegador e detalhes da solicitação. A utilização de cookies por esses provedores, quando ocorrer, depende de suas próprias configurações e políticas.</p>
-    <p>Ao clicar no botão de orçamento, o visitante é direcionado ao WhatsApp/Meta. A partir desse acesso, cookies e tecnologias do WhatsApp/Meta ficam sujeitos às configurações do navegador, do aplicativo e às políticas do fornecedor.</p>
-
-    <h2>3. Categorias de cookies</h2>
-    <ul>
-      <li><strong>Estritamente necessários:</strong> podem ser utilizados por fornecedores de hospedagem, segurança ou entrega de recursos para disponibilizar o serviço solicitado.</li>
-      <li><strong>Preferências:</strong> o site utiliza o cookie próprio e essencial <code>start_cookie_consent_v3_v3</code> para lembrar a opção selecionada no aviso de cookies. O cookie guarda um dos valores <code>accepted</code> ou <code>necessary</code> por até 180 dias e não é usado para publicidade ou análise de comportamento.</li>
-      <li><strong>Estatística e publicidade:</strong> o código atual não contém ferramentas próprias de análise, remarketing ou publicidade, como Google Analytics ou Meta Pixel.</li>
-    </ul>
-
-    <h2>4. Como controlar cookies</h2>
-    <p>Você pode consultar, bloquear ou apagar cookies nas configurações do navegador. Ao apagar o cookie <code>start_cookie_consent_v3_v3</code>, o aviso de preferências poderá aparecer novamente. O bloqueio de determinados recursos pode afetar a exibição de fontes, imagens, ícones ou a abertura de serviços integrados. Cookies eventualmente definidos por terceiros devem ser gerenciados também pelas ferramentas e configurações desses fornecedores.</p>
-
-    <h2>5. Mudanças futuras e consentimento</h2>
-    <p>O aviso de cookies permite escolher entre “Aceitar opcionais” e “Somente necessários”. Atualmente, o site não possui ferramentas próprias de estatística, publicidade ou remarketing; por isso, a escolha fica registrada como preferência e não ativa ferramentas de rastreamento inexistentes. Caso sejam adicionados cookies opcionais no futuro, sua ativação deverá respeitar a opção registrada e a legislação aplicável. Você pode rever sua escolha acessando “Preferências de cookies” no site.</p>
-
-    <h2>6. Contato</h2>
-    <p>Para dúvidas sobre cookies e privacidade, fale com a START Recreação pelo <a href="https://wa.me/554396412303" target="_blank" rel="noopener noreferrer">WhatsApp — (43) 99641-2303</a>.</p>
-
-    <p><a href="https://startrecreacao.com.br/">Voltar ao site da START Recreação</a> · <a href="politica-de-privacidade.html">Política de Privacidade</a> <button type="button" class="cookie-preferences-trigger" id="openCookiePreferences">Preferências de cookies</button></p>
-  </main>
-  <footer>START Recreação · Londrina e região</footer>
-
 <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Preferências de cookies" aria-hidden="false">
   <span class="cookie-banner__tag">Privacidade</span>
   <h2>Sua privacidade importa</h2>
@@ -85,10 +70,51 @@
     <button type="button" class="cookie-banner__button cookie-banner__button--primary" id="acceptOptionalCookies">Aceitar opcionais</button>
   </div>
 </div>
+
+  <header class="top"><a href="https://startrecreacao.com.br/">START RECREAÇÃO</a></header>
+  <main>
+    <div class="eyebrow">Cookies e tecnologias semelhantes</div>
+    <h1>Política de Cookies</h1>
+    <p class="updated">Última atualização: 5 de dezembro de 2026</p>
+
+    <p>Esta Política explica como cookies e tecnologias semelhantes podem ser utilizados durante a navegação no site da START Recreação.</p>
+
+    <div class="notice"><strong>Como o site funciona atualmente:</strong> o site não utiliza ferramentas próprias de análise de audiência ou publicidade, como Google Analytics ou Meta Pixel. O formulário não grava os dados digitados. O site utiliza somente o cookie essencial <code>start_cookie_consent_v4_v4_v3</code> para lembrar a opção escolhida no aviso de cookies por até 180 dias. Recursos externos carregados pelo site podem realizar tratamentos próprios, conforme as políticas de seus fornecedores.</div>
+
+    <h2>1. O que são cookies</h2>
+    <p>Cookies são pequenos arquivos que um site ou serviço pode gravar no navegador. Tecnologias semelhantes podem armazenar preferências, manter sessões, proteger serviços, medir audiência ou personalizar publicidade.</p>
+
+    <h2>2. Recursos externos utilizados</h2>
+    <p>O site carrega recursos fornecidos por terceiros, como fontes do Google Fonts, ícones distribuídos pela CDN cdnjs/Cloudflare e imagens hospedadas no Imgur. Ao solicitar esses recursos, o navegador pode transmitir aos respectivos provedores dados técnicos, como endereço IP, informações do navegador e detalhes da solicitação. A utilização de cookies por esses provedores, quando ocorrer, depende de suas próprias configurações e políticas.</p>
+    <p>Ao clicar no botão de orçamento, o visitante é direcionado ao WhatsApp/Meta. A partir desse acesso, cookies e tecnologias do WhatsApp/Meta ficam sujeitos às configurações do navegador, do aplicativo e às políticas do fornecedor.</p>
+
+    <h2>3. Categorias de cookies</h2>
+    <ul>
+      <li><strong>Estritamente necessários:</strong> podem ser utilizados por fornecedores de hospedagem, segurança ou entrega de recursos para disponibilizar o serviço solicitado.</li>
+      <li><strong>Preferências:</strong> o site utiliza o cookie próprio e essencial <code>start_cookie_consent_v4_v4_v3</code> para lembrar a opção selecionada no aviso de cookies. O cookie guarda um dos valores <code>accepted</code> ou <code>necessary</code> por até 180 dias e não é usado para publicidade ou análise de comportamento.</li>
+      <li><strong>Estatística e publicidade:</strong> o código atual não contém ferramentas próprias de análise, remarketing ou publicidade, como Google Analytics ou Meta Pixel.</li>
+    </ul>
+
+    <h2>4. Como controlar cookies</h2>
+    <p>Você pode consultar, bloquear ou apagar cookies nas configurações do navegador. Ao apagar o cookie <code>start_cookie_consent_v4_v4_v3</code>, o aviso de preferências poderá aparecer novamente. O bloqueio de determinados recursos pode afetar a exibição de fontes, imagens, ícones ou a abertura de serviços integrados. Cookies eventualmente definidos por terceiros devem ser gerenciados também pelas ferramentas e configurações desses fornecedores.</p>
+
+    <h2>5. Mudanças futuras e consentimento</h2>
+    <p>O aviso de cookies permite escolher entre “Aceitar opcionais” e “Somente necessários”. Atualmente, o site não possui ferramentas próprias de estatística, publicidade ou remarketing; por isso, a escolha fica registrada como preferência e não ativa ferramentas de rastreamento inexistentes. Caso sejam adicionados cookies opcionais no futuro, sua ativação deverá respeitar a opção registrada e a legislação aplicável. Você pode rever sua escolha acessando “Preferências de cookies” no site.</p>
+
+    <h2>6. Contato</h2>
+    <p>Para dúvidas sobre cookies e privacidade, fale com a START Recreação pelo <a href="https://wa.me/554396412303" target="_blank" rel="noopener noreferrer">WhatsApp — (43) 99641-2303</a>.</p>
+
+    <p><a href="https://startrecreacao.com.br/">Voltar ao site da START Recreação</a> · <a href="politica-de-privacidade.html">Política de Privacidade</a> <button type="button" class="cookie-preferences-trigger" id="openCookiePreferences">Preferências de cookies</button></p>
+  </main>
+  <footer>START Recreação · Londrina e região</footer>
+
+
 <!-- Gerenciador de preferências de cookies START -->
+
 <script>
+/* Preferências de cookies da START RECREAÇÃO */
 (function () {
-    const cookieName = "start_cookie_consent_v3";
+    const cookieName = "start_cookie_consent_v4";
     const maxAge = 60 * 60 * 24 * 180;
 
     function readConsent() {
@@ -107,6 +133,7 @@
 
     function showBanner(banner) {
         if (!banner) return;
+        document.documentElement.classList.add("cookie-consent-required");
         banner.classList.remove("is-hidden");
         banner.classList.add("is-visible");
         banner.setAttribute("aria-hidden", "false");
@@ -114,6 +141,7 @@
 
     function hideBanner(banner) {
         if (!banner) return;
+        document.documentElement.classList.remove("cookie-consent-required");
         banner.classList.remove("is-visible");
         banner.classList.add("is-hidden");
         banner.setAttribute("aria-hidden", "true");
@@ -141,11 +169,9 @@
         acceptButton.addEventListener("click", function () {
             saveConsent("accepted", banner);
         });
-
         rejectButton.addEventListener("click", function () {
             saveConsent("necessary", banner);
         });
-
         if (preferencesButton) {
             preferencesButton.addEventListener("click", function () {
                 showBanner(banner);
@@ -172,6 +198,7 @@
     }
 })();
 </script>
+
 <!-- Fim do gerenciador de cookies -->
 
 </body>
