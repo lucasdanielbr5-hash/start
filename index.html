@@ -2367,10 +2367,10 @@ section {
     background: #FFFFFF;
     color: #292332;
     box-shadow: 0 22px 70px rgba(28,12,44,.24);
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translate(-50%, 0);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 18px);
     transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
 }
 .cookie-banner.is-visible {
@@ -2384,6 +2384,12 @@ section {
     visibility: hidden;
     pointer-events: none;
     transform: translate(-50%, 18px);
+}
+html.cookie-consent-required .cookie-banner:not(.is-hidden) {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
 }
 .cookie-banner__tag {
     display: inline-flex;
@@ -2490,10 +2496,49 @@ section {
 </style>
   <link rel="canonical" href="https://startrecreacao.com.br/">
   <meta property="og:url" content="https://startrecreacao.com.br/">
+
+<script>
+/* Decide a exibição do aviso ANTES do primeiro desenho da página. */
+(function () {
+    var cookieName = "start_cookie_consent_v4";
+    var hasChoice = false;
+    try {
+        hasChoice = document.cookie.split(";").some(function (part) {
+            part = part.trim();
+            return part.indexOf(cookieName + "=accepted") === 0
+                || part.indexOf(cookieName + "=necessary") === 0;
+        });
+    } catch (error) {
+        hasChoice = false;
+    }
+    if (!hasChoice) {
+        document.documentElement.classList.add("cookie-consent-required");
+    }
+})();
+</script>
+
 </head>
 
 
 <body>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Preferências de cookies" aria-hidden="false">
+    <span class="cookie-banner__tag"><i class="fa-solid fa-shield-halved"></i> Privacidade</span>
+    <h2>Sua privacidade importa</h2>
+    <p>
+        Este site utiliza um cookie essencial para lembrar sua escolha e carrega recursos externos para exibir fontes, ícones e imagens.
+        Atualmente, não usamos ferramentas de análise de audiência ou publicidade. Escolha se permite cookies opcionais.
+        Sua preferência pode ser alterada a qualquer momento no rodapé.
+    </p>
+    <div class="cookie-banner__links">
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        <a href="politica-de-cookies.html">Política de Cookies</a>
+    </div>
+    <div class="cookie-banner__actions">
+        <button type="button" class="cookie-banner__button" id="rejectOptionalCookies">Somente necessários</button>
+        <button type="button" class="cookie-banner__button cookie-banner__button--primary" id="acceptOptionalCookies">Aceitar opcionais</button>
+    </div>
+</div>
+
 
 
 <!-- =====================================================
@@ -3957,28 +4002,14 @@ window.addEventListener("scroll", () => {
 </script>
 
 
-<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Preferências de cookies" aria-hidden="false">
-    <span class="cookie-banner__tag"><i class="fa-solid fa-shield-halved"></i> Privacidade</span>
-    <h2>Sua privacidade importa</h2>
-    <p>
-        Este site utiliza um cookie essencial para lembrar sua escolha e carrega recursos externos para exibir fontes, ícones e imagens.
-        Atualmente, não usamos ferramentas de análise de audiência ou publicidade. Escolha se permite cookies opcionais.
-        Sua preferência pode ser alterada a qualquer momento no rodapé.
-    </p>
-    <div class="cookie-banner__links">
-        <a href="politica-de-privacidade.html">Política de Privacidade</a>
-        <a href="politica-de-cookies.html">Política de Cookies</a>
-    </div>
-    <div class="cookie-banner__actions">
-        <button type="button" class="cookie-banner__button" id="rejectOptionalCookies">Somente necessários</button>
-        <button type="button" class="cookie-banner__button cookie-banner__button--primary" id="acceptOptionalCookies">Aceitar opcionais</button>
-    </div>
-</div>
+
 
 <!-- Gerenciador de preferências de cookies START -->
+
 <script>
+/* Preferências de cookies da START RECREAÇÃO */
 (function () {
-    const cookieName = "start_cookie_consent_v3";
+    const cookieName = "start_cookie_consent_v4";
     const maxAge = 60 * 60 * 24 * 180;
 
     function readConsent() {
@@ -3997,6 +4028,7 @@ window.addEventListener("scroll", () => {
 
     function showBanner(banner) {
         if (!banner) return;
+        document.documentElement.classList.add("cookie-consent-required");
         banner.classList.remove("is-hidden");
         banner.classList.add("is-visible");
         banner.setAttribute("aria-hidden", "false");
@@ -4004,6 +4036,7 @@ window.addEventListener("scroll", () => {
 
     function hideBanner(banner) {
         if (!banner) return;
+        document.documentElement.classList.remove("cookie-consent-required");
         banner.classList.remove("is-visible");
         banner.classList.add("is-hidden");
         banner.setAttribute("aria-hidden", "true");
@@ -4031,11 +4064,9 @@ window.addEventListener("scroll", () => {
         acceptButton.addEventListener("click", function () {
             saveConsent("accepted", banner);
         });
-
         rejectButton.addEventListener("click", function () {
             saveConsent("necessary", banner);
         });
-
         if (preferencesButton) {
             preferencesButton.addEventListener("click", function () {
                 showBanner(banner);
@@ -4062,6 +4093,7 @@ window.addEventListener("scroll", () => {
     }
 })();
 </script>
+
 <!-- Fim do gerenciador de cookies -->
 
 </body>
