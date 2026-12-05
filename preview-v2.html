@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://images.pexels.com/photos/8384371/pexels-photo-8384371.jpeg?auto=compress&cs=tinysrgb&w=2400">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"START Recreação","description":"Recreação infantil para aniversários, festas familiares, eventos escolares e corporativos em Londrina e região.","telephone":"+5543996412303","areaServed":{"@type":"Place","name":"Londrina e região, Paraná, Brasil"}}
 </script>
@@ -54,12 +54,13 @@ button{cursor:pointer}
 /* Header laid over the illustrated sky */
 .site-header{position:absolute;z-index:30;top:0;left:0;right:0;color:white}
 .nav{height:84px;display:flex;align-items:center;justify-content:space-between;gap:25px}
-.brand{display:inline-flex;align-items:center;gap:10px;color:white;flex-shrink:0}
-.brand-icon{width:43px;height:43px;display:grid;place-items:center;color:var(--cyan);transform:rotate(-8deg)}
-.brand-icon svg{width:42px;height:42px}
-.brand-word{display:flex;flex-direction:column;line-height:.82}
-.brand-word strong{font:400 30px/.85 var(--display);letter-spacing:.01em}
-.brand-word small{margin-top:6px;font-size:8px;font-weight:800;letter-spacing:.34em}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0;font-family:"Manrope",sans-serif;font-size:22px;font-weight:800;letter-spacing:-.7px;color:white}
+.brand-icon{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(123,47,190,.10);transform:none}
+.brand-icon svg{display:none}
+.brand-icon:after{content:"";width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:12px solid var(--purple);margin-left:3px}
+.brand-word{display:flex;flex-direction:column;line-height:1}
+.brand-word strong{font:800 22px/1 "Manrope",sans-serif;letter-spacing:-.7px;color:#fff}
+.brand-word small{display:block;margin-top:1px;color:#fff;font:700 10px/1.2 "Manrope",sans-serif;letter-spacing:1.5px}
 .nav-links{display:flex;align-items:center;gap:clamp(18px,2.5vw,36px)}
 .nav-links a:not(.nav-cta){position:relative;font-size:10px;font-weight:800;color:rgba(255,255,255,.92);text-shadow:0 1px 9px rgba(0,0,0,.18)}
 .nav-links a:not(.nav-cta):after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--cyan);transform:scaleX(0);transform-origin:right;transition:transform .25s}
@@ -71,7 +72,6 @@ button{cursor:pointer}
 /* Hero: original illustration, live type, and floating service tabs */
 .hero{position:relative;isolation:isolate;min-height:770px;padding:125px 0 0;overflow:visible;background:var(--deep);color:white}
 .hero-art{position:absolute;z-index:-2;inset:0 0 0;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:brightness(.78) saturate(1.12) contrast(1.04)}
-.hero-mascot{position:absolute;z-index:1;right:2.5%;top:125px;width:min(33vw,445px);height:min(65vh,540px);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 22px rgba(24,4,39,.24));pointer-events:none}
 .hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(35,5,61,.94) 0%,rgba(35,5,61,.78) 34%,rgba(35,5,61,.28) 62%,rgba(35,5,61,.06) 100%),linear-gradient(180deg,rgba(30,4,53,.18),transparent 38%,rgba(40,7,66,.2))}
 .hero-copy{position:relative;z-index:2;max-width:560px;margin-left:max(32px,calc((100vw - var(--max))/2 + 22px));padding-top:60px}
 .hero-kicker{display:flex;align-items:center;gap:9px;color:white;font-size:10px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
@@ -207,7 +207,7 @@ dialog::backdrop{background:rgba(25,5,45,.84);backdrop-filter:blur(4px)}
 }
 @media(max-width:780px){
  html{scroll-padding-top:68px}.container{width:calc(100% - 38px)}
- .nav{height:70px}.brand-icon{width:34px;height:34px}.brand-icon svg{width:34px;height:34px}.brand-word strong{font-size:24px}
+ .nav{height:70px}.brand-icon{width:38px;height:38px;flex-basis:38px}.brand-word strong{font-size:22px}
  .menu-toggle{display:grid}
  .nav-links{position:fixed;inset:0 0 0 auto;width:min(340px,86vw);height:100dvh;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;padding:30px;background:var(--deep);opacity:0;visibility:hidden;transform:translateX(20px);transition:.25s}
  .nav-links.open{opacity:1;visibility:visible;transform:none}
@@ -215,7 +215,6 @@ dialog::backdrop{background:rgba(25,5,45,.84);backdrop-filter:blur(4px)}
  .nav-cta{margin-top:24px}
  .hero{min-height:720px;padding-top:110px}
  .hero-art{object-position:64% center}
- .hero-mascot{right:1%;top:190px;width:min(42vw,330px);height:420px;opacity:.96}
  .hero:before{background:linear-gradient(90deg,rgba(33,5,57,.78),rgba(33,5,57,.36) 62%,rgba(33,5,57,.08)),linear-gradient(180deg,rgba(30,4,53,.2),transparent 56%,rgba(30,4,53,.1))}
  .hero-copy{margin:0 23px;max-width:510px;padding-top:55px}
  .hero h1{font-size:clamp(55px,11vw,82px)}
@@ -251,7 +250,6 @@ dialog::backdrop{background:rgba(25,5,45,.84);backdrop-filter:blur(4px)}
 @media(max-width:520px){
  .hero{min-height:750px;padding-top:100px}
  .hero-art{object-position:61% center}
- .hero-mascot{right:-4%;top:245px;width:46%;height:390px;opacity:.98}
  .hero-copy{margin-inline:19px;padding-top:45px}
  .hero h1{font-size:56px}
  .hero h1 em{font-size:76px}
@@ -297,7 +295,7 @@ dialog::backdrop{background:rgba(25,5,45,.84);backdrop-filter:blur(4px)}
 <header class="site-header">
  <div class="container nav">
   <a class="brand" href="#inicio" aria-label="START Recreação — início">
-   <span class="brand-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="28" cy="8" r="5" fill="currentColor"/><path d="M23 16 15 24l-9-2M23 17l9 8 10-7M22 19l-4 12-9 9M28 25l7 14" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="m18 14 10 1-4 9-9-2 3-8Z" fill="#FFCB32"/></svg></span>
+   <span class="brand-icon" aria-hidden="true"></span>
    <span class="brand-word"><strong>START</strong><small>RECREAÇÃO</small></span>
   </a>
   <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -310,7 +308,6 @@ dialog::backdrop{background:rgba(25,5,45,.84);backdrop-filter:blur(4px)}
 <main>
 <section class="hero" id="inicio">
   <img class="hero-art" src="https://images.pexels.com/photos/8384371/pexels-photo-8384371.jpeg?auto=compress&cs=tinysrgb&w=2400" alt="Cena ilustrativa de crianças em uma festa colorida" fetchpriority="high" decoding="async">
- <img class="hero-mascot" src="https://i.imgur.com/xMty4hk.png" alt="Mascote ilustrado oficial da START Recreação" fetchpriority="high" decoding="async">
  <span class="hero-star" aria-hidden="true">✧</span>
  <div class="hero-copy reveal">
   <div class="hero-kicker"><span></span> Recreação infantil · Londrina e região</div>
@@ -443,7 +440,7 @@ dialog::backdrop{background:rgba(25,5,45,.84);backdrop-filter:blur(4px)}
 <footer class="footer">
  <div class="container">
   <div class="footer-top">
-   <a class="brand footer-brand" href="#inicio"><span class="brand-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="28" cy="8" r="5" fill="currentColor"/><path d="M23 16 15 24l-9-2M23 17l9 8 10-7M22 19l-4 12-9 9M28 25l7 14" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-word"><strong>START</strong><small>RECREAÇÃO</small></span></a>
+   <a class="brand footer-brand" href="#inicio"><span class="brand-icon" aria-hidden="true"></span><span class="brand-word"><strong>START</strong><small>RECREAÇÃO</small></span></a>
    <nav class="footer-links" aria-label="Links do rodapé"><a href="#inicio">Início</a><a href="#experiencias">Experiências</a><a href="#sobre">Sobre</a><a href="#familias">Depoimentos</a><a href="#contato">Contato</a><a href="/politica-de-privacidade.html">Privacidade</a></nav>
   </div>
   <div class="footer-bottom"><span>© <span id="year">2026</span> <strong>START RECREAÇÃO</strong>. Todos os direitos reservados.</span><span>Londrina e região · Paraná</span></div>
