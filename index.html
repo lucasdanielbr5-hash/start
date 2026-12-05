@@ -2367,10 +2367,10 @@ section {
     background: #FFFFFF;
     color: #292332;
     box-shadow: 0 22px 70px rgba(28,12,44,.24);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translate(-50%, 18px);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
     transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
 }
 .cookie-banner.is-visible {
@@ -2378,6 +2378,12 @@ section {
     visibility: visible;
     pointer-events: auto;
     transform: translate(-50%, 0);
+}
+.cookie-banner.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 18px);
 }
 .cookie-banner__tag {
     display: inline-flex;
@@ -3951,7 +3957,7 @@ window.addEventListener("scroll", () => {
 </script>
 
 
-<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Preferências de cookies" aria-hidden="true">
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Preferências de cookies" aria-hidden="false">
     <span class="cookie-banner__tag"><i class="fa-solid fa-shield-halved"></i> Privacidade</span>
     <h2>Sua privacidade importa</h2>
     <p>
@@ -3969,65 +3975,94 @@ window.addEventListener("scroll", () => {
     </div>
 </div>
 
+<!-- Gerenciador de preferências de cookies START -->
 <script>
-/* Preferências de cookies da START RECREAÇÃO */
 (function () {
-    const banner = document.getElementById("cookieBanner");
-    const acceptButton = document.getElementById("acceptOptionalCookies");
-    const rejectButton = document.getElementById("rejectOptionalCookies");
-    const preferencesButton = document.getElementById("openCookiePreferences");
-    const cookieName = "start_cookie_consent_v2";
+    const cookieName = "start_cookie_consent_v3";
     const maxAge = 60 * 60 * 24 * 180;
 
-    if (!banner || !acceptButton || !rejectButton) return;
-
     function readConsent() {
-        const item = document.cookie.split("; ").find(function (row) {
-            return row.indexOf(cookieName + "=") === 0;
-        });
-        return item ? decodeURIComponent(item.split("=").slice(1).join("=")) : "";
+        try {
+            const prefix = cookieName + "=";
+            const item = document.cookie.split(";").map(function (part) {
+                return part.trim();
+            }).find(function (part) {
+                return part.indexOf(prefix) === 0;
+            });
+            return item ? decodeURIComponent(item.slice(prefix.length)) : "";
+        } catch (error) {
+            return "";
+        }
     }
 
-    function showBanner() {
+    function showBanner(banner) {
+        if (!banner) return;
+        banner.classList.remove("is-hidden");
         banner.classList.add("is-visible");
         banner.setAttribute("aria-hidden", "false");
     }
 
-    function hideBanner() {
+    function hideBanner(banner) {
+        if (!banner) return;
         banner.classList.remove("is-visible");
+        banner.classList.add("is-hidden");
         banner.setAttribute("aria-hidden", "true");
     }
 
-    function saveConsent(value) {
-        document.cookie = cookieName + "=" + encodeURIComponent(value)
-            + "; Max-Age=" + maxAge
-            + "; Path=/; SameSite=Lax; Secure";
-        hideBanner();
+    function saveConsent(value, banner) {
+        try {
+            const secure = window.location.protocol === "https:" ? "; Secure" : "";
+            document.cookie = cookieName + "=" + encodeURIComponent(value)
+                + "; Max-Age=" + maxAge + "; Path=/; SameSite=Lax" + secure;
+        } catch (error) {
+            // Mesmo sem armazenamento disponível, fecha o aviso nesta visita.
+        }
+        hideBanner(banner);
     }
 
-    acceptButton.addEventListener("click", function () {
-        saveConsent("accepted");
-    });
+    function initialize() {
+        const banner = document.getElementById("cookieBanner");
+        const acceptButton = document.getElementById("acceptOptionalCookies");
+        const rejectButton = document.getElementById("rejectOptionalCookies");
+        const preferencesButton = document.getElementById("openCookiePreferences");
 
-    rejectButton.addEventListener("click", function () {
-        saveConsent("necessary");
-    });
+        if (!banner || !acceptButton || !rejectButton) return;
 
-    if (preferencesButton) {
-        preferencesButton.addEventListener("click", function () {
-            showBanner();
+        acceptButton.addEventListener("click", function () {
+            saveConsent("accepted", banner);
         });
+
+        rejectButton.addEventListener("click", function () {
+            saveConsent("necessary", banner);
+        });
+
+        if (preferencesButton) {
+            preferencesButton.addEventListener("click", function () {
+                showBanner(banner);
+            });
+        }
+
+        function syncBanner() {
+            const consent = readConsent();
+            if (consent === "accepted" || consent === "necessary") {
+                hideBanner(banner);
+            } else {
+                showBanner(banner);
+            }
+        }
+
+        syncBanner();
+        window.addEventListener("pageshow", syncBanner);
     }
 
-    function refreshBanner() {
-        if (!readConsent()) showBanner();
-        else hideBanner();
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initialize, { once: true });
+    } else {
+        initialize();
     }
-
-    refreshBanner();
-    window.addEventListener("pageshow", refreshBanner);
 })();
 </script>
+<!-- Fim do gerenciador de cookies -->
 
 </body>
 </html>
